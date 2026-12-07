@@ -9,13 +9,6 @@ const FRENTES = [
   { n: 4, img: "assets/site/frente-4.jpg", title: "Crisis activa", line: "Una crisis no se apaga sola." },
 ];
 
-const METODO = [
-  { when: "Antes", title: "Diagnóstico confidencial", line: "Vemos lo que el mundo ve cuando busca tu nombre." },
-  { when: "Antes", title: "Eliminación de resultados", line: "Retiramos lo falso y lo difamatorio." },
-  { when: "Durante", title: "Gestión de crisis activa", line: "Contenemos la narrativa mientras ocurre." },
-  { when: "Después", title: "Contención y blindaje", line: "Lo primero que vean será tu verdadera trayectoria." },
-];
-
 /** Four fronts: a gallery strip of lit still lifes (scroll-snap on phones). */
 export function Frentes() {
   return (
@@ -42,26 +35,6 @@ export function Frentes() {
           </li>
         ))}
       </ul>
-    </section>
-  );
-}
-
-/** Method: an editorial ledger, before / during / after. */
-export function Metodo() {
-  return (
-    <section className="sr-sec sr-metodo" id="metodo" aria-labelledby="metodo-h">
-      <p className="sr-eyebrow">[ 02 ] La respuesta</p>
-      <RevealTitle id="metodo-h" className="sr-h2" parts={[["Antes, durante"], ["y después.", true]]} />
-      <ol className="sr-ledger">
-        {METODO.map((m, i) => (
-          <li key={m.title}>
-            <span className="sr-ledger-n">{String(i + 1).padStart(2, "0")}</span>
-            <span className="sr-ledger-when">{m.when}</span>
-            <h3>{m.title}</h3>
-            <p>{m.line}</p>
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }

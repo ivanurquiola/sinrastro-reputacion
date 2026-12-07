@@ -4,7 +4,8 @@ import { createRoot } from "react-dom/client";
 
 import { ScrollScrub } from "./components/scroll-scrub/scroll-scrub";
 import { Contacto, SiteFooter } from "./components/site/contact";
-import { Frentes, Metodo, ScrollBand } from "./components/site/sections";
+import { Frentes, ScrollBand } from "./components/site/sections";
+import { Metodo } from "./components/site/metodo";
 import { SiteNav } from "./components/site/site-nav";
 import { VaultScrub } from "./components/site/vault";
 import { scrollScrubScenes, scrollScrubTheme } from "./scroll-scrub-scenes";
