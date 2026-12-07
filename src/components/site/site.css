@@ -497,3 +497,30 @@ html, body { background: var(--sr-bg); }
 .sr-m-n { color: rgba(242, 240, 236, 0.2); -webkit-text-stroke: 0; transition: color 0.4s; }
 .sr-m-step[data-done] .sr-m-n { color: rgba(242, 240, 236, 0.38); }
 .sr-m-step[data-active] .sr-m-n { color: var(--sr-ink); }
+
+/* ---- Método on phones: fixed-height panel, steps crossfade, nothing reflows ---- */
+.sr-m-mob { display: none; }
+@media (max-width: 860px) {
+  .sr-metodo2 { height: 330svh; }
+  .sr-m-steps { display: none; }
+  .sr-m-mob { display: block; }
+  .sr-m-segs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .sr-m-seg { display: grid; gap: 7px; text-align: left; padding: 6px 0; color: var(--sr-faint); transition: color 0.4s; }
+  .sr-m-seg[data-active] { color: var(--sr-ink); }
+  .sr-m-seg[data-done] { color: var(--sr-muted); }
+  .sr-m-seg-n { font-family: var(--sr-mono); font-size: 11px; letter-spacing: 0.18em; }
+  .sr-m-seg-bar { display: block; height: 2px; background: var(--sr-line); overflow: hidden; }
+  .sr-m-seg-bar i { display: block; height: 100%; background: var(--sr-ink); transform-origin: left; transform: scaleX(clamp(0, calc(var(--p, 0) * 4 - var(--i)), 1)); }
+  .sr-m-cards { position: relative; display: grid; margin-top: 14px; }
+  .sr-m-mcard { grid-area: 1 / 1; display: grid; gap: 6px; align-content: start; opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.6s var(--sr-ease); pointer-events: none; }
+  .sr-metodo2[data-step="0"] [data-card="0"], .sr-metodo2[data-step="1"] [data-card="1"],
+  .sr-metodo2[data-step="2"] [data-card="2"], .sr-metodo2[data-step="3"] [data-card="3"] { opacity: 1; transform: none; }
+  .sr-m-mcard .sr-m-title { font-size: clamp(1.35rem, 6vw, 1.7rem); color: var(--sr-ink); }
+  .sr-m-mcard .sr-m-when { color: var(--sr-muted); font-size: 10px; }
+  .sr-m-mline { font-size: 0.98rem; line-height: 1.5; color: var(--sr-muted); }
+  .sr-m-stage { height: 44svh; }
+  .sr-m-card { transform: none !important; will-change: auto; box-shadow: none; }
+  .sr-m-light { display: none; }
+  .sr-m-count { transform: none; }
+}
+@media (max-width: 860px) and (max-height: 700px) { .sr-m-stage { height: 38svh; } }

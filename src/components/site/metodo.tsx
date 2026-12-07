@@ -32,6 +32,7 @@ export function Metodo() {
     const countEl = sec.querySelector<HTMLElement>(".sr-m-count");
     let raf = 0;
     let want = 0;
+    let cur = 0;
     let ready = false;
     let url = "";
     let active = -1;
@@ -47,6 +48,7 @@ export function Metodo() {
 
     const frame = () => {
       raf = 0;
+      let more = false;
       const p = progress();
       sec.style.setProperty("--p", p.toFixed(4));
       const idx = Math.min(PASOS.length - 1, Math.floor(p * PASOS.length * 0.999));
@@ -64,7 +66,11 @@ export function Metodo() {
         // hold the first and last frames a little so each end reads clearly
         const t = Math.min(1, Math.max(0, (p - 0.04) / 0.9));
         want = t * (v.duration - 0.05);
-        if (!v.seeking && Math.abs(v.currentTime - want) > 0.01) v.currentTime = want;
+        // eased follow: the film glides to the scroll position instead of jumping
+        cur += (want - cur) * (small ? 0.22 : 0.3);
+        if (Math.abs(want - cur) < 0.004) cur = want;
+        if (!v.seeking && Math.abs(v.currentTime - cur) > (small ? 0.03 : 0.012)) v.currentTime = cur;
+        if (cur !== want) more = true;
       }
       if (fine) {
         cx += (tx - cx) * 0.08;
@@ -73,15 +79,16 @@ export function Metodo() {
         st.style.setProperty("--ry", (cx * 7).toFixed(2) + "deg");
         st.style.setProperty("--mx", mx.toFixed(1) + "%");
         st.style.setProperty("--my", my.toFixed(1) + "%");
-        if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) raf = requestAnimationFrame(frame);
+        if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) more = true;
       }
+      if (more) raf = requestAnimationFrame(frame);
     };
     const kick = () => {
       if (!raf) raf = requestAnimationFrame(frame);
     };
 
     v.addEventListener("seeked", () => {
-      if (Math.abs(v.currentTime - want) > 0.03) v.currentTime = want;
+      if (Math.abs(v.currentTime - cur) > 0.03) v.currentTime = cur;
     });
 
     const onMove = (e: PointerEvent) => {
@@ -166,6 +173,25 @@ export function Metodo() {
               </li>
             ))}
           </ol>
+          <div className="sr-m-mob">
+            <div className="sr-m-segs">
+              {PASOS.map((s, i) => (
+                <button type="button" key={s.title} data-step={i} className="sr-m-seg" style={{ ["--i" as string]: i }} aria-label={s.title}>
+                  <span className="sr-m-seg-n">{`0${i + 1}`}</span>
+                  <span className="sr-m-seg-bar"><i /></span>
+                </button>
+              ))}
+            </div>
+            <div className="sr-m-cards" aria-live="polite">
+              {PASOS.map((s, i) => (
+                <div className="sr-m-mcard" key={s.title} data-card={i}>
+                  <span className="sr-m-when">{s.when}</span>
+                  <span className="sr-m-title">{s.title}</span>
+                  <span className="sr-m-mline">{s.line}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="sr-m-stage" ref={stage}>
