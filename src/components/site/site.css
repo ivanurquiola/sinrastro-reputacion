@@ -204,7 +204,7 @@ html, body { background: var(--sr-bg); }
 
 /* vault: pinned while the door closes with the scroll */
 .sr-garantias { height: 260vh; padding: 0; position: relative; }
-.sr-garantias-pin { position: sticky; top: 0; height: 100dvh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 96px); align-items: center; padding-left: var(--sr-pad); overflow: hidden; }
+.sr-garantias-pin { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 96px); align-items: center; padding-left: var(--sr-pad); overflow: hidden; }
 .sr-garantias .sr-h2 { margin-bottom: 40px; }
 .sr-checks { list-style: none; margin: 0; padding: 0; }
 .sr-checks li { position: relative; padding: 16px 0 16px 34px; border-top: 1px solid var(--sr-line); font-size: clamp(1.05rem, 1.4vw, 1.3rem); letter-spacing: -0.02em; transition: color 0.5s; }
@@ -218,7 +218,7 @@ html, body { background: var(--sr-bg); }
 .sr-vault-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sr-accent); transition: background 0.4s; }
 .sr-vault-status[data-sealed] { color: var(--sr-ink); }
 .sr-vault-status[data-sealed]::before { background: var(--sr-ink); }
-.sr-vault { height: 100dvh; background: var(--sr-bg-2); overflow: hidden; }
+.sr-vault { height: 100svh; background: var(--sr-bg-2); overflow: hidden; }
 .sr-vault video { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; display: block; }
 
 /* footer: the name disappears as you arrive, letter by letter */
@@ -234,8 +234,8 @@ html, body { background: var(--sr-bg); }
 
 @media (max-width: 860px) {
   .sr-garantias { height: 240vh; }
-  .sr-garantias-pin { grid-template-columns: 1fr; grid-template-rows: 42dvh auto; align-content: start; gap: 28px; padding: 0 var(--sr-pad) 0; }
-  .sr-vault { order: -1; height: 42dvh; margin: 0 calc(var(--sr-pad) * -1); }
+  .sr-garantias-pin { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: start; gap: 28px; padding: 0 var(--sr-pad) 0; }
+  .sr-vault { order: -1; height: 44svh; margin: 0 calc(var(--sr-pad) * -1); }
   .sr-garantias .sr-h2 { margin-bottom: 20px; font-size: clamp(2rem, 9vw, 2.8rem); }
   .sr-checks li { padding: 11px 0 11px 28px; font-size: 1rem; }
   .sr-logo { width: 28px; height: 28px; }
@@ -316,3 +316,81 @@ html, body { background: var(--sr-bg); }
 .sr-scrub .scroll-scrub__route { display: none; }
 .sr-scrub .scroll-scrub__kicker { white-space: nowrap; }
 @media (max-width: 860px) { .sr-scrub #inicio .scroll-scrub__title { max-width: 11ch; } }
+
+/* ================= TYPE SCALE (single source of truth) =================
+   Belgrano is a wide slab serif, so headline sizes sit well below what a
+   condensed grotesk would take. Every size is fluid and capped, and on
+   phones nothing is wider than the column. */
+.sr-site { overflow-x: clip; }
+.sr-site h1, .sr-site h2, .sr-site h3, .sr-scrub .scroll-scrub__title { overflow-wrap: break-word; hyphens: manual; }
+
+.sr-scrub .scroll-scrub__title { font-size: clamp(2rem, 4.4vw, 4.6rem); line-height: 1.04; max-width: 14ch; letter-spacing: 0; }
+.sr-scrub #inicio .scroll-scrub__title { font-size: clamp(2.1rem, 4.9vw, 5.2rem); line-height: 1; max-width: 13ch; letter-spacing: 0.01em; }
+.sr-scrub .scroll-scrub__body { font-size: clamp(0.98rem, 1.15vw, 1.15rem); max-width: 36ch; }
+
+.sr-h2 { font-size: clamp(1.9rem, 3.9vw, 4rem); line-height: 1.06; max-width: 16ch; letter-spacing: 0; }
+.sr-h2--xl { font-size: clamp(2.2rem, 5.2vw, 5.6rem); max-width: 13ch; }
+.sr-garantias .sr-h2 { font-size: clamp(1.9rem, 3.4vw, 3.6rem); }
+
+.sr-frente h3 { font-size: clamp(1.1rem, 1.35vw, 1.35rem); letter-spacing: 0; }
+.sr-ledger h3 { font-size: clamp(1.3rem, 2vw, 2rem); letter-spacing: 0; line-height: 1.12; }
+.sr-ledger-n { font-size: clamp(2rem, 3vw, 3rem); }
+.sr-checks li { font-size: clamp(1rem, 1.2vw, 1.15rem); letter-spacing: 0; }
+
+.sr-band-row { font-size: clamp(2.2rem, 5.6vw, 6rem); }
+/* "sin rastro" fills the column exactly: width ≈ 5.3em in Belgrano */
+.sr-bigmark { font-size: calc((100vw - 2 * var(--sr-pad)) / 5.45); letter-spacing: -0.01em; line-height: 0.9; padding-bottom: 0.08em; }
+
+@media (max-width: 860px) {
+  .sr-scrub .scroll-scrub__title { font-size: clamp(1.9rem, 8.2vw, 2.7rem); max-width: 13ch; }
+  .sr-scrub #inicio .scroll-scrub__title { font-size: clamp(1.95rem, 8.6vw, 2.8rem); max-width: 12ch; }
+  .sr-h2 { font-size: clamp(1.8rem, 7.6vw, 2.5rem); margin-bottom: 32px; }
+  .sr-h2--xl { font-size: clamp(2rem, 8.8vw, 2.9rem); }
+  .sr-garantias .sr-h2 { font-size: clamp(1.7rem, 7vw, 2.3rem); margin-bottom: 16px; }
+  .sr-ledger h3 { font-size: 1.35rem; }
+  .sr-ledger-n { font-size: 2rem; }
+  .sr-band-row { font-size: clamp(2rem, 11vw, 3rem); }
+  .sr-eyebrow { font-size: 11px; letter-spacing: 0.16em; margin-bottom: 16px; }
+  .sr-scrub .scroll-scrub__kicker { font-size: 11px; letter-spacing: 0.16em; white-space: normal; }
+}
+@media (max-width: 380px) {
+  .sr-hero-cta { font-size: 11px; letter-spacing: 0.12em; padding: 14px 14px 14px 16px; }
+  .sr-checks li { font-size: 0.95rem; }
+}
+
+/* ================= PHONES: performance + fit =================
+   Nothing repaints over the scrubbing video: no grain layer, no blend-mode
+   nav, no blur filters. Pinned sections use svh so the browser bar showing
+   or hiding never resizes them mid-scroll. */
+@media (max-width: 860px), (hover: none) and (pointer: coarse) {
+  .sr-site::after { display: none; }
+  .sr-nav { mix-blend-mode: normal; color: var(--sr-ink); padding: 14px var(--sr-pad); background: linear-gradient(rgba(11, 11, 12, 0.85), rgba(11, 11, 12, 0)); }
+  .sr-nav-cta:hover { background: transparent; color: inherit; }
+  .sr-scrub #inicio .scroll-scrub__title { animation: none; }
+  .sr-bigmark span { animation-name: sr-vanish-lite !important; }
+  .sr-frame::after { display: none; }
+  .sr-js .sr-dot { animation: sr-dot-in 0.6s ease-out 1.4s forwards; }
+}
+@keyframes sr-vanish-lite { to { opacity: 0.1; transform: translateY(-0.06em); } }
+
+@media (max-width: 860px) {
+  .sr-garantias { height: 220svh; }
+  .sr-garantias-pin {
+    height: 100svh; grid-template-columns: 1fr; grid-template-rows: auto auto;
+    align-content: start; gap: 18px; padding: 0 var(--sr-pad);
+  }
+  .sr-vault { order: -1; height: 44svh; margin: 0 calc(var(--sr-pad) * -1); }
+  .sr-vault video { object-position: 50% 50%; }
+  .sr-garantias .sr-eyebrow { margin-bottom: 10px; }
+  .sr-garantias .sr-h2 { font-size: clamp(1.6rem, 6.6vw, 2.2rem); margin-bottom: 14px; }
+  .sr-checks li { padding: 9px 0 9px 26px; font-size: 0.95rem; line-height: 1.3; }
+  .sr-checks li::before { width: 14px; }
+  .sr-vault-status { margin-top: 14px; }
+}
+/* short phones (SE, landscape-ish): tighter still */
+@media (max-width: 860px) and (max-height: 700px) {
+  .sr-vault { height: 38svh; }
+  .sr-garantias .sr-h2 { font-size: 1.55rem; margin-bottom: 10px; }
+  .sr-checks li { padding: 7px 0 7px 24px; font-size: 0.9rem; }
+  .sr-garantias .sr-eyebrow { display: none; }
+}
