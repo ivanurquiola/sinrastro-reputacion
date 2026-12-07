@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { LoopVideo, RevealTitle } from "./motion";
 import "./site.css";
 
@@ -67,13 +68,35 @@ export function Metodo() {
 
 const BAND = ["Intervención privada", "Confidencialidad estricta", "Prueba sin exposición", "Resultados en menos de 3 meses"];
 
-/** Two oversized lines that slide in opposite directions with the scroll. */
+/** Two lines that drift endlessly in opposite directions (a seamless CSS
+ *  marquee, works in every browser). They only run while on screen. */
 export function ScrollBand() {
-  const line = BAND.map((t) => `${t} \u00b7 `).join("");
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => el.toggleAttribute("data-play", e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const group = (key: string) => (
+    <span className="sr-band-group" key={key}>
+      {BAND.map((t) => (
+        <span className="sr-band-item" key={t}>
+          {t}
+          <i className="sr-band-sep" />
+        </span>
+      ))}
+    </span>
+  );
   return (
-    <div className="sr-band" aria-hidden="true">
-      <p className="sr-band-row">{line + line}</p>
-      <p className="sr-band-row sr-band-row--outline">{line + line}</p>
+    <div className="sr-band" ref={ref} aria-label={BAND.join(". ")} role="note">
+      <div className="sr-band-row" aria-hidden="true">
+        <div className="sr-band-track">{[group("a"), group("b")]}</div>
+      </div>
+      <div className="sr-band-row sr-band-row--outline" aria-hidden="true">
+        <div className="sr-band-track">{[group("a"), group("b")]}</div>
+      </div>
     </div>
   );
 }

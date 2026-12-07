@@ -394,3 +394,27 @@ html, body { background: var(--sr-bg); }
   .sr-checks li { padding: 7px 0 7px 24px; font-size: 0.9rem; }
   .sr-garantias .sr-eyebrow { display: none; }
 }
+
+/* ================= BAND: seamless marquee (replaces the scroll-timeline one) ================= */
+.sr-band { overflow: hidden; padding: clamp(36px, 5vw, 72px) 0; border-top: 1px solid var(--sr-line); border-bottom: 1px solid var(--sr-line);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.sr-band-row { font-family: var(--sr-serif); font-size: clamp(1.9rem, 4.6vw, 4.8rem); line-height: 1.15; white-space: nowrap; animation: none !important; transform: none !important; }
+.sr-band-row + .sr-band-row { margin-top: 0.12em; }
+.sr-band-row--outline { color: transparent; -webkit-text-stroke: 1px rgba(242, 240, 236, 0.55); font-style: italic; }
+.sr-band-track { display: flex; width: max-content; }
+.sr-band-group { display: flex; flex: none; }
+.sr-band-item { display: inline-flex; align-items: center; }
+.sr-band-sep { display: inline-block; width: 0.16em; height: 0.16em; margin: 0 0.6em; background: var(--sr-ink); transform: rotate(45deg); opacity: 0.7; }
+.sr-band-row--outline .sr-band-sep { background: transparent; border: 1px solid rgba(242, 240, 236, 0.55); }
+@media (prefers-reduced-motion: no-preference) {
+  .sr-band-track { animation: sr-marquee 46s linear infinite; animation-play-state: paused; will-change: transform; }
+  .sr-band-row--outline .sr-band-track { animation-direction: reverse; animation-duration: 54s; }
+  .sr-band[data-play] .sr-band-track { animation-play-state: running; }
+}
+@keyframes sr-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@media (max-width: 860px) {
+  .sr-band { padding: 28px 0; }
+  .sr-band-row { font-size: clamp(1.6rem, 7.4vw, 2.3rem); }
+  .sr-band-track { animation-duration: 30s; }
+  .sr-band-row--outline .sr-band-track { animation-duration: 36s; }
+}
